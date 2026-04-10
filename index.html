@@ -1,0 +1,621 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>JM Massage Studio | Chiang Mai, Thailand</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=Cinzel:wght@400;600&family=Lato:wght@300;400&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{margin:0;padding:0;box-sizing:border-box}
+:root{
+  --deep:#0e2218;--forest:#1a3a2a;--mid:#2d5a3d;
+  --gold:#c9a84c;--gold-lt:#e8c97a;--gold-dim:#8a6f2e;
+  --cream:#f7f3ec;--white:#fff;
+  --text:#1a1a1a;--muted:#5a5a5a;--border:rgba(201,168,76,0.22);
+}
+html{scroll-behavior:smooth}
+body{font-family:'Lato',sans-serif;font-weight:300;background:var(--cream);color:var(--text);overflow-x:hidden;font-size:16px;line-height:1.6}
+
+/* NAV */
+.nav{position:fixed;top:0;left:0;right:0;z-index:200;background:rgba(14,34,24,0.97);backdrop-filter:blur(10px);border-bottom:1px solid var(--border);display:flex;align-items:center;justify-content:space-between;padding:0 2rem;height:64px}
+.nav-logo{font-family:'Cinzel',serif;color:var(--gold);font-size:14px;letter-spacing:3px;text-decoration:none;white-space:nowrap}
+.nav-links{display:flex;gap:1.75rem;list-style:none}
+.nav-links a{color:#9ab8a0;font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:color .2s}
+.nav-links a:hover{color:var(--gold)}
+.nav-book{border:1px solid var(--gold);color:var(--gold);padding:8px 20px;font-size:11px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;transition:all .2s;font-family:'Cinzel',serif;white-space:nowrap}
+.nav-book:hover{background:var(--gold);color:var(--deep)}
+.hamburger{display:none;flex-direction:column;gap:5px;cursor:pointer;padding:4px;background:none;border:none}
+.hamburger span{display:block;width:24px;height:1.5px;background:var(--gold);transition:all .3s}
+.mob-menu{display:none;position:fixed;top:64px;left:0;right:0;background:rgba(14,34,24,0.99);border-bottom:1px solid var(--border);padding:1.5rem 2rem;z-index:199}
+.mob-menu.open{display:block}
+.mob-menu a{display:block;color:#9ab8a0;font-size:14px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;padding:12px 0;border-bottom:1px solid rgba(201,168,76,.1)}
+.mob-menu a.cta{border-bottom:none;color:var(--gold);margin-top:10px}
+
+/* HERO */
+.hero{min-height:100vh;background:var(--deep);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:7rem 1.5rem 5rem;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse 70% 60% at 50% 55%,rgba(45,90,61,.3) 0%,transparent 70%)}
+.hero-badge{color:var(--gold-dim);font-size:12px;letter-spacing:5px;text-transform:uppercase;margin-bottom:1.75rem;font-family:'Cinzel',serif}
+.hero h1{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(52px,10vw,100px);color:#fff;line-height:1.0;letter-spacing:3px;margin-bottom:.2rem}
+.hero h1 em{color:var(--gold);font-style:italic}
+.hero-studio{font-family:'Cinzel',serif;color:var(--gold-dim);font-size:13px;letter-spacing:8px;text-transform:uppercase;margin-bottom:2.5rem}
+.hero-quote{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(17px,2.5vw,22px);color:#8ab89a;max-width:600px;line-height:1.8;margin:0 auto 1rem}
+.hero-langs{margin-bottom:2rem}
+.hero-langs p{font-size:15px;color:#6a8a6a;line-height:2.2}
+.hero-rule{width:1px;height:50px;background:linear-gradient(to bottom,transparent,var(--gold),transparent);margin:0 auto 2rem}
+.hero-cta{display:inline-block;background:var(--gold);color:var(--deep);padding:15px 44px;font-size:12px;letter-spacing:3px;text-transform:uppercase;text-decoration:none;font-family:'Cinzel',serif;transition:all .25s;position:relative}
+.hero-cta::before{content:'';position:absolute;inset:-5px;border:1px solid rgba(201,168,76,.3)}
+.hero-cta:hover{background:var(--gold-lt)}
+.hero-scroll{display:block;color:var(--gold-dim);font-size:12px;letter-spacing:2px;text-transform:uppercase;text-decoration:none;margin-top:1.25rem;transition:color .2s}
+.hero-scroll:hover{color:var(--gold)}
+.hero-addr{position:absolute;bottom:1.5rem;left:50%;transform:translateX(-50%);color:rgba(138,111,46,.7);font-size:11px;letter-spacing:2px;white-space:nowrap}
+
+/* SECTION */
+.sec{padding:5.5rem 1.5rem}
+.sec-alt{background:var(--white)}
+.sec-dark{background:var(--deep)}
+.sec-forest{background:var(--forest)}
+.container{max-width:960px;margin:0 auto}
+.sec-head{text-align:center;margin-bottom:3.5rem}
+.sec-label{font-size:11px;letter-spacing:4px;text-transform:uppercase;color:var(--gold);margin-bottom:.6rem;font-family:'Cinzel',serif}
+.sec-title{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(30px,5vw,42px);color:inherit;line-height:1.2;margin-bottom:.75rem}
+.sec-title-lt{color:#fff}
+.sec-rule{display:flex;align-items:center;justify-content:center;gap:1rem;margin-bottom:.75rem}
+.sec-rule::before,.sec-rule::after{content:'';flex:1;max-width:70px;height:1px;background:var(--border)}
+.diamond{width:6px;height:6px;background:var(--gold);transform:rotate(45deg)}
+.sec-sub{font-size:15px;color:var(--muted);font-style:italic;font-family:'Cormorant Garamond',serif}
+.sec-sub-lt{color:#7a9a7a}
+
+/* ABOUT */
+.big-quote{background:var(--forest);border-left:3px solid var(--gold);padding:2.5rem 2.5rem;margin-bottom:3rem;text-align:center}
+.big-quote p{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:clamp(18px,3vw,24px);color:#c8d8c8;line-height:1.7}
+.big-quote cite{display:block;font-size:12px;color:var(--gold-dim);letter-spacing:2px;text-transform:uppercase;margin-top:1rem;font-style:normal}
+.about-text{font-family:'Cormorant Garamond',serif;font-size:clamp(17px,2.5vw,20px);font-weight:300;line-height:1.85;color:#2a2a2a;max-width:720px;margin:0 auto 3rem;text-align:center}
+.pillars{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--border);margin-bottom:3rem}
+.pillar{padding:2rem 1.5rem;text-align:center;border-right:1px solid var(--border)}
+.pillar:last-child{border-right:none}
+.pillar-n{font-family:'Cormorant Garamond',serif;font-size:48px;color:var(--gold);line-height:1;margin-bottom:.5rem}
+.pillar h3{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--forest);margin-bottom:.5rem}
+.pillar p{font-size:14px;color:var(--muted);line-height:1.65}
+.bilingual{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.bili-block{background:var(--forest);padding:2.25rem;position:relative}
+.bili-block::before{content:'';position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--gold)}
+.bili-lang{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gold-dim);margin-bottom:.75rem;text-transform:uppercase}
+.bili-text{font-size:15px;line-height:1.9;color:#a8c0a8}
+
+/* WHY */
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-bottom:2px}
+.why-card{background:var(--forest);padding:2.25rem 1.75rem;position:relative;overflow:hidden;transition:background .3s}
+.why-card:hover{background:var(--mid)}
+.why-card::after{content:'';position:absolute;bottom:0;left:0;right:0;height:2px;background:var(--gold);transform:scaleX(0);transform-origin:left;transition:transform .3s}
+.why-card:hover::after{transform:scaleX(1)}
+.why-n{font-family:'Cormorant Garamond',serif;font-size:52px;color:rgba(201,168,76,.12);line-height:1;margin-bottom:.75rem;font-weight:600}
+.why-card h4{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:.65rem;text-transform:uppercase}
+.why-card p{font-size:14px;color:#9ab09a;line-height:1.75}
+.lang-note{font-size:12px;color:#6a8a6a;font-style:italic;margin-top:.6rem}
+.why-extras{background:rgba(14,34,24,.5);border:1px solid var(--border);padding:2rem 2.5rem;margin-bottom:2rem}
+.extras-title{font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--gold-dim);text-transform:uppercase;margin-bottom:1rem;text-align:center}
+.extras-list{display:grid;grid-template-columns:repeat(3,1fr);gap:.75rem 2rem;list-style:none}
+.extras-list li{font-size:14px;color:#9ab09a;padding-left:1.1rem;position:relative;line-height:1.55}
+.extras-list li::before{content:'✦';position:absolute;left:0;color:var(--gold-dim);font-size:8px;top:4px}
+
+/* COMP ICONS */
+.comp-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.comp-card{background:var(--forest);padding:2rem;border-bottom:2px solid transparent;transition:border-color .3s}
+.comp-card:hover{border-bottom-color:var(--gold)}
+.comp-icon{display:block;margin-bottom:.9rem;width:32px;height:32px;color:var(--gold)}
+.comp-icon svg{width:32px;height:32px;fill:none;stroke:currentColor;stroke-width:1.5;stroke-linecap:round;stroke-linejoin:round}
+.comp-card h4{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold);margin-bottom:.6rem;text-transform:uppercase}
+.comp-card p{font-size:14px;color:#9ab09a;line-height:1.75}
+
+/* 3Q */
+.three-q{display:grid;grid-template-columns:repeat(3,1fr);gap:2px;margin-top:2rem}
+.q-card{background:var(--forest);padding:2rem;text-align:center;border-top:3px solid var(--gold)}
+.q-check{width:28px;height:28px;margin:0 auto .85rem;color:var(--gold)}
+.q-check svg{width:28px;height:28px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.q-card h4{font-family:'Cinzel',serif;font-size:11px;letter-spacing:2px;color:var(--gold-lt);margin-bottom:.65rem;text-transform:uppercase}
+.q-card p{font-size:14px;color:#9ab09a;line-height:1.75}
+
+/* REASONS */
+.reasons{display:grid;grid-template-columns:repeat(5,1fr);gap:2px;margin-top:2rem}
+.reason{background:rgba(45,90,61,.2);border:1px solid var(--border);padding:1.75rem 1rem;text-align:center}
+.reason-n{font-family:'Cormorant Garamond',serif;font-size:40px;color:var(--gold);line-height:1;margin-bottom:.65rem}
+.reason p{font-size:13px;color:#9ab09a;line-height:1.65}
+
+/* SERVICES */
+.svc-intro{font-family:'Cormorant Garamond',serif;font-size:clamp(16px,2.5vw,19px);color:var(--muted);font-style:italic;line-height:1.8;text-align:center;max-width:680px;margin:0 auto 3rem}
+.svc-cat{margin-bottom:2.75rem}
+.cat-head{font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:.85rem;padding-bottom:.6rem;border-bottom:1px solid var(--border)}
+.svc-grid{display:grid;grid-template-columns:1fr 1fr;gap:1px}
+.svc-item{background:var(--white);padding:1.3rem 1.5rem;border-left:3px solid transparent;transition:border-color .2s,background .2s}
+.svc-item:hover{border-left-color:var(--gold);background:var(--cream)}
+.svc-en{font-size:15px;color:var(--forest);font-weight:400;margin-bottom:4px}
+.svc-th{font-size:13px;color:#888;margin-bottom:2px}
+.svc-cn{font-size:13px;color:#999;margin-bottom:2px}
+.svc-kr{font-size:13px;color:#999;margin-bottom:5px}
+.svc-desc{font-size:13px;color:#aaa;font-style:italic;line-height:1.55}
+.svc-price{font-size:14px;color:var(--gold-dim);margin-top:6px}
+.svc-note{font-size:12px;color:var(--gold-dim);font-style:italic;margin-top:4px}
+.best{display:inline-block;background:var(--gold);color:var(--deep);font-size:9px;letter-spacing:1.5px;padding:3px 9px;font-family:'Cinzel',serif;margin-left:7px;vertical-align:middle}
+
+.spec-box{border:1px solid var(--border);padding:2.25rem;margin-top:2.5rem}
+.spec-hdr{display:flex;align-items:center;gap:1rem;margin-bottom:1.5rem;flex-wrap:wrap}
+.spec-hdr h3{font-family:'Cinzel',serif;font-size:12px;letter-spacing:2px;color:var(--forest);text-transform:uppercase}
+.spec-tag{background:var(--forest);color:var(--gold);font-size:10px;letter-spacing:1.5px;padding:5px 12px;font-family:'Cinzel',serif;text-transform:uppercase}
+.spec-grid{display:grid;grid-template-columns:1fr 1fr;gap:1.5rem}
+
+.addon-box{border:1px solid var(--border);padding:2.25rem;background:var(--cream);margin-top:2rem}
+.addon-box h4{font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--gold-dim);text-transform:uppercase;margin-bottom:1.1rem}
+.addon-list{display:grid;grid-template-columns:1fr 1fr 1fr;gap:.75rem 1.5rem;list-style:none}
+.addon-list li{font-size:14px;color:var(--muted);padding-left:1.1rem;position:relative;line-height:1.65}
+.addon-list li::before{content:'✦';position:absolute;left:0;color:var(--gold-dim);font-size:8px;top:4px}
+
+/* REVIEWS */
+.reviews-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:2px}
+.review-card{background:var(--forest);padding:2.25rem;position:relative;display:flex;flex-direction:column;justify-content:space-between}
+.review-card::before{content:'"';position:absolute;top:.5rem;left:1.5rem;font-family:'Cormorant Garamond',serif;font-size:64px;color:rgba(201,168,76,.2);line-height:1}
+.review-text{font-family:'Cormorant Garamond',serif;font-style:italic;font-size:17px;color:#c0d8c0;line-height:1.75;position:relative;z-index:1;flex:1}
+.review-text-sm{font-size:15px}
+.review-meta{font-family:'Cinzel',serif;font-size:10px;letter-spacing:2px;color:var(--gold-dim);text-transform:uppercase;margin-top:1.1rem;position:relative;z-index:1}
+.review-card-lang{background:rgba(26,58,42,0.7)}
+
+/* WELCOME */
+.welcome-grid{display:grid;grid-template-columns:1fr 1fr;gap:2px}
+.welcome-block{background:var(--forest);padding:2.5rem}
+.welcome-flag{display:flex;align-items:center;gap:.65rem;font-family:'Cinzel',serif;font-size:11px;letter-spacing:3px;color:var(--gold);text-transform:uppercase;margin-bottom:1.1rem}
+.welcome-flag svg{width:18px;height:18px;fill:none;stroke:var(--gold);stroke-width:1.5;flex-shrink:0}
+.welcome-list{list-style:none}
+.welcome-list li{font-size:15px;color:#a8c0a8;padding:.5rem 0 .5rem 1.35rem;position:relative;border-bottom:1px solid rgba(201,168,76,.08);line-height:1.55}
+.welcome-list li::before{content:'✦';position:absolute;left:0;color:var(--gold-dim);font-size:8px;top:8px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:3px}
+.contact-block{background:var(--forest);padding:2.75rem}
+.c-label{font-family:'Cinzel',serif;font-size:10px;letter-spacing:3px;color:var(--gold-dim);text-transform:uppercase;margin-bottom:1rem}
+.contact-block h3{font-family:'Cormorant Garamond',serif;font-size:28px;color:#fff;font-weight:300;margin-bottom:1.75rem}
+.c-row{display:flex;gap:.85rem;margin-bottom:1rem;align-items:flex-start}
+.c-icon{color:var(--gold);min-width:18px;flex-shrink:0;margin-top:2px}
+.c-icon svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+.c-text{font-size:15px;color:#a8c0a8;line-height:1.65}
+.c-text a{color:var(--gold-lt);text-decoration:none}
+.c-text a:hover{color:var(--gold)}
+.h-item{display:flex;justify-content:space-between;padding:7px 0;border-bottom:1px solid rgba(201,168,76,.1)}
+.h-day{font-size:13px;color:#7a9a7a}
+.h-time{font-size:13px;color:var(--gold-lt)}
+.cta-block{background:var(--deep);border:1px solid var(--border);padding:3rem 2.25rem;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center}
+.cta-block h3{font-family:'Cormorant Garamond',serif;font-weight:300;font-size:clamp(24px,4vw,32px);color:#fff;margin-bottom:.6rem;line-height:1.3}
+.cta-block p{font-size:15px;color:#7a9a7a;margin-bottom:2rem;line-height:1.85}
+.cta-btn{display:inline-block;background:var(--gold);color:var(--deep);padding:15px 38px;font-family:'Cinzel',serif;font-size:12px;letter-spacing:2.5px;text-transform:uppercase;text-decoration:none;transition:all .2s;margin-bottom:1.1rem}
+.cta-btn:hover{background:var(--gold-lt)}
+.cta-line{color:var(--gold-dim);font-size:13px;letter-spacing:1px}
+
+/* FOOTER */
+.footer{background:var(--deep);border-top:1px solid var(--border);padding:2rem 2rem;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:1rem}
+.footer-logo{font-family:'Cinzel',serif;color:var(--gold);font-size:13px;letter-spacing:2px}
+.footer-links{display:flex;gap:1.5rem;flex-wrap:wrap}
+.footer-links a{font-size:12px;color:#4a6a4a;text-decoration:none;letter-spacing:1px;transition:color .2s}
+.footer-links a:hover{color:var(--gold-dim)}
+.footer-copy{font-size:11px;color:#3a5a3a;letter-spacing:1px}
+
+/* FADE */
+.fade{opacity:1;transform:none;transition:opacity .65s ease,transform .65s ease}
+.js-loaded .fade{opacity:0;transform:translateY(18px)}
+.js-loaded .fade.visible{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:768px){
+  .nav-links,.nav-book{display:none}
+  .hamburger{display:flex}
+  .nav{padding:0 1.25rem;height:60px}
+  .mob-menu{top:60px}
+  .hero{padding:6rem 1.25rem 4rem}
+  .hero-addr{display:none}
+  .pillars{grid-template-columns:1fr}
+  .pillar{border-right:none;border-bottom:1px solid var(--border)}
+  .pillar:last-child{border-bottom:none}
+  .bilingual,.why-grid,.comp-grid,.three-q,.reviews-grid,.welcome-grid,.contact-grid{grid-template-columns:1fr}
+  .extras-list,.addon-list{grid-template-columns:1fr}
+  .reasons{grid-template-columns:repeat(2,1fr)}
+  .svc-grid,.spec-grid{grid-template-columns:1fr}
+  .why-extras{padding:1.5rem 1.25rem}
+  .sec{padding:3.75rem 1.25rem}
+  .footer{flex-direction:column;text-align:center}
+  .footer-links{justify-content:center}
+  .contact-block,.cta-block{padding:2rem 1.5rem}
+  .bili-block{padding:1.75rem 1.5rem}
+}
+@media(max-width:480px){
+  .reasons{grid-template-columns:1fr 1fr}
+  .hero-langs p{font-size:13px}
+}
+</style>
+</head>
+<body>
+
+<nav class="nav">
+  <a class="nav-logo" href="#hero">JM MASSAGE STUDIO</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#reviews">Reviews</a></li>
+    <li><a href="#contact">Contact</a></li>
+  </ul>
+  <a class="nav-book" href="https://nascent129-tech.github.io/jmbooking3/" target="_blank">Book Now</a>
+  <button class="hamburger" onclick="document.getElementById('mm').classList.toggle('open')" aria-label="Menu">
+    <span></span><span></span><span></span>
+  </button>
+</nav>
+<div class="mob-menu" id="mm">
+  <a href="#about" onclick="document.getElementById('mm').classList.remove('open')">About</a>
+  <a href="#why" onclick="document.getElementById('mm').classList.remove('open')">Why Us</a>
+  <a href="#services" onclick="document.getElementById('mm').classList.remove('open')">Services</a>
+  <a href="#reviews" onclick="document.getElementById('mm').classList.remove('open')">Reviews</a>
+  <a href="#contact" onclick="document.getElementById('mm').classList.remove('open')">Contact</a>
+  <a class="cta" href="https://nascent129-tech.github.io/jmbooking3/" target="_blank">Book an Appointment &rarr;</a>
+</div>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <div class="hero-badge">Chiang Mai &middot; Thailand</div>
+  <h1>JM <em>Massage</em></h1>
+  <div class="hero-studio">Studio</div>
+  <p class="hero-quote">&ldquo;Real relaxation, in a space that cares about every detail.&rdquo;</p>
+  <div class="hero-langs">
+    <p>专业泰式按摩 &middot; 清迈最佳放松体验</p>
+    <p>전문 타이 마사지 &middot; 치앙마이 최고의 힐링</p>
+  </div>
+  <div class="hero-rule"></div>
+  <a class="hero-cta" href="https://nascent129-tech.github.io/jmbooking3/" target="_blank">Book an Appointment</a>
+  <a class="hero-scroll" href="#about">Discover our story &darr;</a>
+  <div class="hero-addr">166/38 Chang Klan Road &middot; Near Night Bazaar &middot; Open Daily 10:00 AM &ndash; 10:00 PM</div>
+</section>
+
+<!-- ABOUT -->
+<section class="sec" id="about">
+  <div class="container">
+    <div class="sec-head fade">
+      <div class="sec-label">Our Story</div>
+      <h2 class="sec-title">The JM Philosophy</h2>
+      <div class="sec-rule"><div class="diamond"></div></div>
+      <p class="sec-sub">Escape &middot; Unwind &middot; Energized</p>
+    </div>
+    <div class="big-quote fade">
+      <p>&ldquo;Great massage is not about following a fixed routine &mdash; it&rsquo;s about listening to the body in front of you, right now.&rdquo;</p>
+      <cite>&mdash; The philosophy that drives every session at JM Massage Studio</cite>
+    </div>
+    <p class="about-text fade">JM Massage Studio is a dedicated health and wellness studio in the heart of Chang Klan, Chiang Mai &mdash; steps from the famous Night Bazaar. Founded by <em>Joe</em> and <em>Mick</em>, two individuals united by their passion for authentic massage therapy. We listen to each guest&rsquo;s body and respond with genuine care, adapting every session to what that person needs in the moment. We welcome Thai locals and international visitors alike, delivering a warm, professional, and unhurried experience that turns every appointment into a true moment of restoration.</p>
+    <div class="pillars fade">
+      <div class="pillar"><div class="pillar-n">01</div><h3>Escape</h3><p>Retreat from the pace of modern life and the tension of daily demands</p></div>
+      <div class="pillar"><div class="pillar-n">02</div><h3>Unwind</h3><p>Receive attentive, personalised care from our team of seasoned therapists</p></div>
+      <div class="pillar"><div class="pillar-n">03</div><h3>Energized</h3><p>Restore body and spirit through the art of traditional Thai massage</p></div>
+    </div>
+    <div class="bilingual fade">
+      <div class="bili-block">
+        <div class="bili-lang">中文介绍</div>
+        <div class="bili-text">JM按摩工作室由Joe与Mick共同创立，坐落于清迈夜市旁的黄金地段。我们相信真正的按摩不是固定的流程，而是倾听每位客人当下身体的需求，给予最真诚的回应。无论是泰国本地客人还是来自世界各地的游客，我们都以专业、温暖、不匆忙的服务，让每一次预约都成为真正的身心修复时刻。</div>
+      </div>
+      <div class="bili-block">
+        <div class="bili-lang">한국어 소개</div>
+        <div class="bili-text">JM 마사지 스튜디오는 치앙마이 나이트 바자르 바로 옆에 위치한 전문 마사지 스튜디오입니다. Joe와 Mick이 설립한 이곳은 &ldquo;정해진 루틴이 아닌 지금 이 순간 고객의 몸에 귀를 기울이는 것&rdquo;이 진정한 마사지라는 철학을 바탕으로 합니다. 태국 현지인과 외국인 모두를 따뜻하게 환영하며, 모든 예약을 진정한 회복의 시간으로 만들어 드립니다.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- WHY US -->
+<section class="sec sec-dark" id="why">
+  <div class="container">
+    <div class="sec-head fade">
+      <div class="sec-label">What Sets Us Apart</div>
+      <h2 class="sec-title sec-title-lt">Why Choose JM</h2>
+      <div class="sec-rule"><div class="diamond"></div></div>
+      <p class="sec-sub sec-sub-lt">Setting new standards in care, hygiene &amp; personalised experience</p>
+    </div>
+    <div class="why-grid fade">
+      <div class="why-card"><div class="why-n">01</div><h4>Therapists Who Read Your Body</h4><p>Every JM therapist adjusts pressure, technique, and rhythm in real time. Your body is different every day &mdash; our team responds accordingly.</p><div class="lang-note">治疗师读懂您的身体 &middot; 몸을 읽는 치료사</div></div>
+      <div class="why-card"><div class="why-n">02</div><h4>Thoughtful Attention Start to Finish</h4><p>Your JM experience begins the moment you walk in. From warm welcome to post-session care, every step has been considered.</p><div class="lang-note">始终如一的贴心服务 &middot; 처음부터 끝까지 세심한 케어</div></div>
+      <div class="why-card"><div class="why-n">03</div><h4>Zero PM2.5 Zone</h4><p>Our rooms are certified PM2.5-free zones with premium air purifiers. Every breath is clean, fresh, and safe.</p><div class="lang-note">无PM2.5区域 &middot; PM2.5 제로존</div></div>
+      <div class="why-card"><div class="why-n">04</div><h4>Sanitized Linens &amp; Hygiene</h4><p>Every towel and sheet undergoes rigorous sanitation and dust-mite elimination before every session. Your health is our priority.</p><div class="lang-note">严格消毒 &middot; 엄격한 위생 관리</div></div>
+      <div class="why-card"><div class="why-n">05</div><h4>Multilingual Service</h4><p>Thai, English, Korean &amp; Chinese. Health intake forms available in all four languages so every guest feels at home.</p><div class="lang-note">泰英中韩四语服务 &middot; 4개 언어 서비스</div></div>
+      <div class="why-card"><div class="why-n">06</div><h4>Private Suites &amp; Great Location</h4><p>Warm, calm, private rooms with en-suite bathrooms. Centrally located near Night Bazaar. Couple &amp; family massage available.</p><div class="lang-note">私人套间 &middot; 프라이빗 룸</div></div>
+    </div>
+    <div class="why-extras fade">
+      <div class="extras-title">What Makes Us Special &middot; 我们的独特之处 &middot; 저희만의 특별함</div>
+      <ul class="extras-list">
+        <li>English-speaking staff</li><li>Complimentary herbal tea &amp; refreshments</li><li>Couple &amp; family massage</li>
+        <li>Walk-ins welcome &middot; Booking available</li><li>Top-rated in Chang Klan area</li><li>Massage-focused &mdash; no beauty services</li>
+      </ul>
+    </div>
+
+    <div class="sec-head fade" style="margin-top:4.5rem;margin-bottom:2rem">
+      <div class="sec-label">Complimentary Add-ons</div>
+      <h2 class="sec-title sec-title-lt" style="font-size:clamp(24px,4vw,34px)">Included with Every Session</h2>
+      <div class="sec-rule"><div class="diamond"></div></div>
+      <p class="sec-sub sec-sub-lt">You always get more than you paid for.</p>
+    </div>
+    <div class="comp-grid fade">
+      <div class="comp-card">
+        <span class="comp-icon"><svg viewBox="0 0 24 24"><path d="M12 22s-8-5-8-11a8 8 0 0 1 16 0c0 6-8 11-8 11z"/><circle cx="12" cy="11" r="3"/></svg></span>
+        <h4>Herbal Foot Soak</h4>
+        <p>Himalayan salt or Chinese herbal blend &mdash; a grounding ritual before every session. 草药足浴 &middot; 허브 족욕</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon"><svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 1 7 7c0 5-7 13-7 13S5 14 5 9a7 7 0 0 1 7-7z"/><path d="M8.5 9.5c1-2 5-2 5 1s-5 3-5 1"/></svg></span>
+        <h4>JM Signature Herbal Balm</h4>
+        <p>Our exclusive in-house botanical blend &mdash; free on request. Soothes aches and muscle tension naturally. 专属草药膏 &middot; 시그니처 허브 밤</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon"><svg viewBox="0 0 24 24"><ellipse cx="12" cy="13" rx="6" ry="4"/><path d="M6 13c0-2 1.5-5 6-7 4.5 2 6 5 6 7"/><path d="M12 6V3"/></svg></span>
+        <h4>Bianstone Hot Stone Finish</h4>
+        <p>Genuine Bianstone hot stone as a finishing touch &mdash; deeper relaxation and improved circulation. 宝石热石收尾 &middot; 비안스톤 핫스톤 마무리</p>
+      </div>
+      <div class="comp-card">
+        <span class="comp-icon"><svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4.93 4.93l2.83 2.83M16.24 16.24l2.83 2.83M2 12h4M18 12h4M4.93 19.07l2.83-2.83M16.24 7.76l2.83-2.83"/></svg></span>
+        <h4>Post-Massage Stretching</h4>
+        <p>Gentle stretching after your session to extend flexibility and help your body hold the results longer. 按摩后伸展 &middot; 마사지 후 스트레칭</p>
+      </div>
+    </div>
+
+    <div class="sec-head fade" style="margin-top:4.5rem;margin-bottom:1.5rem">
+      <div class="sec-label">The Three Questions</div>
+      <h2 class="sec-title sec-title-lt" style="font-size:clamp(19px,3.5vw,28px)">&ldquo;Is the massage good? Is the place good? Is the service good?&rdquo;</h2>
+      <div class="sec-rule"><div class="diamond"></div></div>
+      <p class="sec-sub sec-sub-lt">At JM Massage Studio &mdash; we answer all three with the highest standards.</p>
+    </div>
+    <div class="three-q fade">
+      <div class="q-card">
+        <div class="q-check"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h4>The Massage</h4><p>Expert therapists trained to adapt to every body, every visit &mdash; pressure and technique adjusted in real time.</p>
+      </div>
+      <div class="q-card">
+        <div class="q-check"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h4>The Place</h4><p>Calm, clean, beautifully appointed &mdash; centrally located in Chiang Mai&rsquo;s most vibrant neighbourhood.</p>
+      </div>
+      <div class="q-card">
+        <div class="q-check"><svg viewBox="0 0 24 24"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><polyline points="22 4 12 14.01 9 11.01"/></svg></div>
+        <h4>The Service</h4><p>Attentive from first welcome to final farewell &mdash; multilingual team, personalised care throughout.</p>
+      </div>
+    </div>
+
+    <div class="sec-head fade" style="margin-top:4.5rem;margin-bottom:1.5rem">
+      <div class="sec-label">Top 5 Reasons</div>
+      <h2 class="sec-title sec-title-lt" style="font-size:clamp(22px,4vw,32px)">Located in the Heart of Chang Klan</h2>
+      <div class="sec-rule"><div class="diamond"></div></div>
+    </div>
+    <div class="reasons fade">
+      <div class="reason"><div class="reason-n">1</div><p>Diverse massage menu for every need</p></div>
+      <div class="reason"><div class="reason-n">2</div><p>Professional therapists with years of experience</p></div>
+      <div class="reason"><div class="reason-n">3</div><p>Convenient location near Night Bazaar</p></div>
+      <div class="reason"><div class="reason-n">4</div><p>Impeccable cleanliness standards</p></div>
+      <div class="reason"><div class="reason-n">5</div><p>Heartfelt service with attention to every detail</p></div>
+    </div>
+  </div>
+</section>
+
+<!-- SERVICES -->
+<section class="sec sec-alt" id="services">
+  <div class="container">
+    <div class="sec-head fade">
+      <div class="sec-label">服务项目 &middot; 서비스 메뉴</div>
+      <h2 class="sec-title">Our Services</h2>
+      <div class="sec-rule"><div class="diamond"></div></div>
+      <p class="sec-sub">Available in 60 / 90 / 120 / 180 minutes</p>
+    </div>
+    <p class="svc-intro fade">Each treatment is thoughtfully adapted to your personal needs &mdash; from traditional Thai massage to premium oil therapies.</p>
+
+    <div class="svc-cat fade">
+      <div class="cat-head">Traditional &amp; Signature Massage</div>
+      <div class="svc-grid">
+        <div class="svc-item"><div class="svc-en">JM Thai Massage (Full Body)</div><div class="svc-th">นวดไทย</div><div class="svc-cn">全身泰式按摩</div><div class="svc-kr">전신 타이 마사지</div><div class="svc-desc">Traditional Thai stretching, acupressure &amp; assisted mobilisation</div></div>
+        <div class="svc-item"><div class="svc-en">JM Thai Massage with Herbal Compress</div><div class="svc-th">นวดไทย + ประคบสมุนไพร</div><div class="svc-cn">泰式按摩 + 草药热敷</div><div class="svc-kr">타이 마사지 + 허브 찜질</div><div class="svc-desc">Warm herbal compress eases inflammation and deepens relaxation</div></div>
+        <div class="svc-item"><div class="svc-en">JM Deep Tissue Thai Massage</div><div class="svc-th">นวดดีพทิชชู ไทย</div><div class="svc-cn">深层泰式按摩</div><div class="svc-kr">딥 티슈 타이 마사지</div><div class="svc-desc">Deep, slow technique targeting chronic tension and fascia</div></div>
+        <div class="svc-item"><div class="svc-en">JM Signature Massage <span class="best">&#9733; Best Choice</span></div><div class="svc-th">นวด Signature (ไทย + อโรม่า)</div><div class="svc-cn">招牌按摩（泰式+精油组合）</div><div class="svc-kr">시그니처 마사지 (타이+아로마)</div><div class="svc-desc">Best of Thai &amp; oil in one seamless experience. Hot or Chilled Oil</div></div>
+      </div>
+    </div>
+
+    <div class="svc-cat fade">
+      <div class="cat-head">Foot, Neck, Shoulder &amp; Head</div>
+      <div class="svc-grid">
+        <div class="svc-item"><div class="svc-en">JM Foot Massage</div><div class="svc-th">นวดเท้า</div><div class="svc-cn">足部按摩</div><div class="svc-kr">발 마사지</div><div class="svc-desc">Bed style (full legs) or Chair style (feet to knees) &mdash; combinable with neck &amp; back</div></div>
+        <div class="svc-item"><div class="svc-en">JM Hot Stone Foot Massage</div><div class="svc-th">นวดเท้าหินร้อน</div><div class="svc-cn">热石足部按摩</div><div class="svc-kr">핫스톤 발 마사지</div><div class="svc-note">Advance booking &middot; Recommended 90 min+</div></div>
+        <div class="svc-item"><div class="svc-en">JM Neck, Shoulder &amp; Back Massage</div><div class="svc-th">นวดคอ บ่า ไหล่</div><div class="svc-cn">颈肩背按摩</div><div class="svc-kr">목·어깨·등 마사지</div><div class="svc-desc">Targeted relief for desk-worker tension and upper body stiffness</div></div>
+        <div class="svc-item"><div class="svc-en">JM Relaxing Head Massage (No Oil)</div><div class="svc-th">นวดศีรษะ (ไม่ใช้น้ำมัน)</div><div class="svc-cn">头部按摩（无油）</div><div class="svc-kr">헤드 마사지 (오일 없음)</div><div class="svc-desc">Scalp, temple &amp; pressure-point relief</div><div class="svc-note">Advance booking required</div></div>
+      </div>
+    </div>
+
+    <div class="svc-cat fade">
+      <div class="cat-head">Oil &amp; Aromatherapy Massage</div>
+      <div class="svc-grid">
+        <div class="svc-item"><div class="svc-en">JM Unscented Oil Massage</div><div class="svc-th">นวดน้ำมันไร้กลิ่น</div><div class="svc-cn">无香精油按摩</div><div class="svc-kr">무향 오일 마사지</div><div class="svc-desc">Ideal for fragrance sensitivities or a pure sensory experience</div></div>
+        <div class="svc-item"><div class="svc-en">JM Aromatherapy Oil Massage</div><div class="svc-th">นวดน้ำมันอโรม่า</div><div class="svc-cn">芳香精油按摩</div><div class="svc-kr">아로마 오일 마사지</div><div class="svc-desc">Therapeutic scents for body and mind &mdash; full-spectrum relaxation</div></div>
+        <div class="svc-item"><div class="svc-en">JM Hot or Icy Aromatherapy Oil Massage</div><div class="svc-th">นวดน้ำมันอโรม่าร้อน/เย็น</div><div class="svc-cn">热/冷芳香精油按摩</div><div class="svc-kr">핫/아이시 아로마 오일 마사지</div><div class="svc-desc">Warming Hot Oil or refreshing Chilled Oil &mdash; both aromatherapy-infused</div></div>
+        <div class="svc-item"><div class="svc-en">JM Thai Oil Fusion Massage</div><div class="svc-th">นวดไทยออยล์ฟิวชั่น</div><div class="svc-cn">泰式混合精油按摩</div><div class="svc-kr">타이 오일 퓨전 마사지</div><div class="svc-desc">Begins with Thai massage, flows into Thai-style oil work</div></div>
+        <div class="svc-item"><div class="svc-en">JM Premium Botanical Oil Massage</div><div class="svc-th">นวดน้ำมันพฤกษาพรีเมียม</div><div class="svc-cn">高级植物精油（荷荷巴+摩洛哥坚果油）</div><div class="svc-kr">프리미엄 보타니컬 오일 (호호바+아르간)</div><div class="svc-desc">Jojoba &amp; Argan enriched &mdash; free upgrade to Hot or Chilled Oil</div></div>
+        <div class="svc-item"><div class="svc-en">JM Cream / Aloe Vera Gel Massage</div><div class="svc-th">นวดครีม / อะโลเวร่าเจล</div><div class="svc-cn">乳霜/芦荟凝胶按摩</div><div class="svc-kr">크림 / 알로에 베라 젤 마사지</div><div class="svc-desc">Light pressure &mdash; nourishing skin care with gentle relaxation</div></div>
+      </div>
+    </div>
+
+    <div class="svc-cat fade">
+      <div class="cat-head">Hot Stone, Candle &amp; Body Treatment</div>
+      <div class="svc-grid">
+        <div class="svc-item"><div class="svc-en">JM Hot Stone Massage (Full Body)</div><div class="svc-th">นวดหินร้อน (ทั้งตัว)</div><div class="svc-cn">全身热石按摩</div><div class="svc-kr">전신 핫스톤 마사지</div><div class="svc-desc">Sustained heat penetrates deep muscle layers for profound relief</div><div class="svc-note">Advance booking &middot; Recommended 90 min+</div></div>
+        <div class="svc-item"><div class="svc-en">JM Warm Candle Oil Massage &mdash; <span style="font-family:'Cinzel',serif;font-size:10px;color:var(--gold);letter-spacing:1px">NEW</span></div><div class="svc-th">นวดน้ำมันเทียนอุ่น</div><div class="svc-cn">暖蜡烛精油按摩（新）</div><div class="svc-kr">웜 캔들 오일 마사지 (신규)</div><div class="svc-desc">Melted candle wax deeply relaxes muscles and intensely hydrates skin</div></div>
+        <div class="svc-item"><div class="svc-en">JM Body Scrub + Hot Aroma Oil Massage</div><div class="svc-th">สครับผิว + นวดอโรม่าร้อน</div><div class="svc-cn">身体磨砂 + 热芳香精油按摩</div><div class="svc-kr">바디 스크럽 + 핫 아로마 오일 마사지</div><div class="svc-desc">Full-body exfoliation followed by hot aromatherapy oil massage</div></div>
+      </div>
+    </div>
+
+    <div class="spec-box fade">
+      <div class="spec-hdr"><h3>Specialized Massage Services</h3><span class="spec-tag">Appointment Only</span></div>
+      <div class="spec-grid">
+        <div class="svc-item" style="border:none;background:var(--cream);padding:1.25rem">
+          <div class="svc-en">JM Deep Tissue Oil Massage</div><div class="svc-th">นวดเน้นกล้ามเนื้อลึก (น้ำมัน)</div><div class="svc-cn">深层肌肉精油按摩</div><div class="svc-kr">딥 티슈 오일 마사지</div>
+          <div class="svc-desc" style="margin-top:6px">Deep, slow oil technique for chronic muscular issues. / 针对慢性肌肉问题 / 만성 근육 문제 전문</div>
+          
+        </div>
+        <div class="svc-item" style="border:none;background:var(--cream);padding:1.25rem">
+          <div class="svc-en">JM Sports Massage</div><div class="svc-th">นวดสปอร์ต</div><div class="svc-cn">运动按摩（赛前/赛后）</div><div class="svc-kr">스포츠 마사지 (경기 전/후)</div>
+          <div class="svc-desc" style="margin-top:6px">Please specify Pre-Event or Post-Event when booking. / 赛前/赛后专属 / 경기 전후 선택</div>
+          
+        </div>
+      </div>
+    </div>
+
+    <div class="addon-box fade">
+      <h4>Add-On Services &middot; 附加服务 &middot; 추가 서비스</h4>
+      <ul class="addon-list">
+        <li>Body Scrub (30 min) &mdash; available with oil massage services</li>
+        <li>Upgrade Massage Oil to Cold-Pressed Coconut Oil</li>
+        <li>Add Herbal Compress to any 90+ minute massage</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- REVIEWS -->
+<section class="sec sec-forest" id="reviews">
+  <div class="container">
+    <div class="sec-head fade">
+      <div class="sec-label">What Guests Say</div>
+      <h2 class="sec-title sec-title-lt">Guest Reviews</h2>
+      <div class="sec-rule"><div class="diamond"></div></div>
+      <p class="sec-sub sec-sub-lt">Recurring themes from our valued guests</p>
+    </div>
+    <div class="reviews-grid fade">
+
+      <div class="review-card">
+        <p class="review-text">&ldquo;In a place where so many massage shops are sketchy, JM Massage is clean, comfortable and professional. They pay high attention to hygiene, guide you through their ample choices of treatments, and offer refreshments before and after. We went twice and would have gone more &mdash; book ahead!&rdquo;</p>
+        <div class="review-meta">Tripadvisor &middot; Verified Guest</div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">&ldquo;Excellent traditional Thai massage &mdash; highly recommended! We were warmly welcomed from the moment we arrived. The foot ritual before the massage was a wonderful gesture. A quiet, private room, traditional clothing, and a therapist who genuinely listened to what we needed.&rdquo;</p>
+        <div class="review-meta">Tripadvisor &middot; Verified Guest</div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">&ldquo;The best massage parlour in Chiang Mai Chang Klan! The staff are very helpful and provide heartfelt service. They are highly skilled and attentive to detail &mdash; I leave satisfied every time. I would definitely recommend it to my friends.&rdquo;</p>
+        <div class="review-meta">Tripadvisor &middot; Verified Guest</div>
+      </div>
+
+      <div class="review-card">
+        <p class="review-text">&ldquo;I had an incredible experience. The massage was top-notch &mdash; one of the best I&rsquo;ve had. Every movement felt purposeful and perfectly applied. What stood out was the communication: clear, professional, and warm from start to finish. I appreciated being asked about my preferences.&rdquo;</p>
+        <div class="review-meta">Tripadvisor &middot; Verified Guest</div>
+      </div>
+
+      <div class="review-card review-card-lang">
+        <p class="review-text review-text-sm">&ldquo;청결하고 전문적인 마사지 샵입니다. 직원들이 친절하고 기술이 뛰어나며, 발 족욕부터 시작하는 세심한 서비스가 인상적이었습니다. 치앙마이에서 최고의 마사지 경험이었습니다. 강력 추천합니다!&rdquo;</p>
+        <div class="review-meta">Google &middot; Korean Guest</div>
+      </div>
+
+      <div class="review-card review-card-lang">
+        <p class="review-text review-text-sm">&ldquo;非常棒的按摩体验！环境干净整洁，员工服务热情专业。从足浴开始到结束的热石按摩，每一个细节都照顾得很周到。是清迈最值得推荐的按摩店之一，下次还会再来！&rdquo;</p>
+        <div class="review-meta">Google &middot; Chinese Guest</div>
+      </div>
+
+    </div>
+
+    <div class="sec-head fade" style="margin-top:4.5rem;margin-bottom:2rem">
+      <div class="sec-label">Who We Welcome</div>
+      <h2 class="sec-title sec-title-lt" style="font-size:clamp(24px,4vw,34px)">For Every Guest</h2>
+      <div class="sec-rule"><div class="diamond"></div></div>
+    </div>
+    <div class="welcome-grid fade">
+      <div class="welcome-block">
+        <div class="welcome-flag">
+          <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg>
+          International Visitors
+        </div>
+        <ul class="welcome-list">
+          <li>Travellers from Korea, China, Europe &amp; around the world seeking premium authentic massage in Chiang Mai</li>
+          <li>Guests wanting genuine traditional Thai massage in a safe, professional environment</li>
+          <li>Couples and families looking for quality relaxation time together</li>
+        </ul>
+      </div>
+      <div class="welcome-block">
+        <div class="welcome-flag">
+          <svg viewBox="0 0 24 24"><path d="M3 9l9-7 9 7v11a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/><polyline points="9 22 9 12 15 12 15 22"/></svg>
+          Thai Guests
+        </div>
+        <ul class="welcome-list">
+          <li>Working professionals needing relief after long days</li>
+          <li>Those with pain or tension seeking therapeutic care</li>
+          <li>Athletes and active individuals for sports or deep tissue work</li>
+          <li>Regular local clients who prioritise self-care</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CONTACT -->
+<section class="sec sec-dark" id="contact">
+  <div class="container">
+    <div class="sec-head fade">
+      <div class="sec-label">Visit Us &middot; 联系我们 &middot; 연락처</div>
+      <h2 class="sec-title sec-title-lt">Find Us in Chiang Mai</h2>
+      <div class="sec-rule"><div class="diamond"></div></div>
+      <p class="sec-sub sec-sub-lt">166/38 Chang Klan Road &middot; Near Night Bazaar</p>
+    </div>
+    <div class="contact-grid fade">
+      <div class="contact-block">
+        <div class="c-label">Location &amp; Contact</div>
+        <h3>JM Massage Studio</h3>
+        <div class="c-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"/><circle cx="12" cy="10" r="3"/></svg></div>
+          <div class="c-text">166/38 Chang Klan Road<br>Chang Klan Area (near Night Bazaar)<br>Chiang Mai 50100, Thailand</div>
+        </div>
+        <div class="c-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 0 1-2.18 2 19.79 19.79 0 0 1-8.63-3.07A19.5 19.5 0 0 1 4.69 12 19.79 19.79 0 0 1 1.61 3.4 2 2 0 0 1 3.6 1.22h3a2 2 0 0 1 2 1.72c.127.96.361 1.903.7 2.81a2 2 0 0 1-.45 2.11L7.91 8.96a16 16 0 0 0 6.29 6.29l.95-.95a2 2 0 0 1 2.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0 1 22 16.92z"/></svg></div>
+          <div class="c-text"><a href="tel:+66633946422">063-394-6422</a></div>
+        </div>
+        <div class="c-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg></div>
+          <div class="c-text">Line OA: <a href="https://line.me/ti/p/@jmmassage" target="_blank">@jmmassage</a></div>
+        </div>
+        <div class="c-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg></div>
+          <div class="c-text"><a href="/cdn-cgi/l/email-protection#f9939494988a8a989e9c8a8d8c9d9096b99e94989095d79a9694"><span class="__cf_email__" data-cfemail="2f4542424e5c5c4e484a5c5b5a4b46406f48424e4643014c4042">[email&#160;protected]</span></a></div>
+        </div>
+        <div class="c-row">
+          <div class="c-icon"><svg viewBox="0 0 24 24"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"/><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"/></svg></div>
+          <div class="c-text">Facebook &middot; Instagram: @jmmassagestudio<br>Google Maps: JM Massage Studio</div>
+        </div>
+        <div style="margin-top:1.5rem">
+          <div class="h-item"><span class="h-day">Open Daily</span><span class="h-time">10:00 AM &ndash; 10:00 PM</span></div>
+          <div class="h-item"><span class="h-day">Last appointment</span><span class="h-time">9:00 PM</span></div>
+          <div class="h-item"><span class="h-day">Walk-ins</span><span class="h-time">Always Welcome</span></div>
+        </div>
+      </div>
+      <div class="cta-block">
+        <h3>Ready to Escape,<br><em style="color:var(--gold)">Unwind &amp; Energize?</em></h3>
+        <p>Book your session online in seconds.<br>网上预约，轻松便捷。<br>온라인으로 간편하게 예약하세요.</p>
+        <a class="cta-btn" href="https://nascent129-tech.github.io/jmbooking3/" target="_blank">Book an Appointment</a>
+        <div class="cta-line">Or call &middot; 063-394-6422 &middot; Line: @jmmassage</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer class="footer">
+  <div class="footer-logo">JM MASSAGE STUDIO</div>
+  <div class="footer-links">
+    <a href="#about">About</a><a href="#why">Why Us</a><a href="#services">Services</a>
+    <a href="#reviews">Reviews</a><a href="#contact">Contact</a>
+    <a href="https://nascent129-tech.github.io/jmbooking3/" target="_blank">Book Now</a>
+  </div>
+  <div class="footer-copy">&copy; 2025 JM Massage Studio &middot; Chiang Mai</div>
+</footer>
+
+<script>
+document.documentElement.classList.add("js-loaded");
+const obs=new IntersectionObserver(e=>{e.forEach(x=>{if(x.isIntersecting)x.target.classList.add("visible")})},{threshold:0.05,rootMargin:"0px 0px -30px 0px"});
+document.querySelectorAll(".fade").forEach(el=>{
+  if(el.getBoundingClientRect().top < window.innerHeight){
+    el.classList.add("visible");
+  } else {
+    obs.observe(el);
+  }
+});
+</script>
+</body>
+</html>
